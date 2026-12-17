@@ -1,4 +1,4 @@
-
+ 
 pipeline {
     agent any
 
@@ -20,5 +20,12 @@ pipeline {
                 echo 'Testing application'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t my-devops-app:v2 .'
+            }
+        }
     }
 }
+
