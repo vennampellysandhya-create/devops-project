@@ -1,4 +1,4 @@
- 
+
 pipeline {
     agent any
 
@@ -23,9 +23,21 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t my-devops-app:v2 .'
+                sh 'docker build -t sandhyasony/my-devops-app:v2 .'
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
+                    sh 'docker push sandhyasony/my-devops-app:v2'
+                }
             }
         }
     }
 }
-
